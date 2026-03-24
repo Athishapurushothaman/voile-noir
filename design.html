@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOILE NOIR | Luxury Perfume</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0a0610;
+      --bg-purple: #1a0f24;
+      --lavender: #b8a4c9;
+      --lavender-light: #d4c4e3;
+      --gold: #d4a853;
+      --gold-light: #e8c97a;
+      --gold-dark: #a67c3d;
+      --purple-accent: #6b4c8a;
+      --purple-deep: #2d1b3e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg-deep);
+      color: var(--lavender-light);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .text-gold {
+      color: var(--gold);
+    }
+
+    .text-gold-light {
+      color: var(--gold-light);
+    }
+
+    .bg-deep {
+      background: var(--bg-deep);
+    }
+
+    /* Gradient backgrounds */
+    .gradient-overlay {
+      background: linear-gradient(
+        135deg,
+        var(--bg-deep) 0%,
+        var(--bg-purple) 50%,
+        var(--purple-deep) 100%
+      );
+    }
+
+    .gradient-radial {
+      background: radial-gradient(
+        ellipse at 30% 20%,
+        rgba(107, 76, 138, 0.3) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at 70% 80%,
+        rgba(184, 164, 201, 0.15) 0%,
+        transparent 40%
+      );
+    }
+
+    /* Gold gradient text */
+    .gold-gradient {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Gold border */
+    .border-gold {
+      border-color: var(--gold);
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-particle 8s infinite ease-in-out;
+    }
+
+    @keyframes float-particle {
+      0%, 100% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+      }
+      10% {
+        opacity: 0.8;
+        transform: translateY(-20px) scale(1);
+      }
+      90% {
+        opacity: 0.3;
+        transform: translateY(-400px) scale(0.5);
+      }
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Hero perfume bottle glow */
+    .bottle-glow {
+      filter: drop-shadow(0 0 60px rgba(184, 164, 201, 0.4))
+              drop-shadow(0 0 120px rgba(107, 76, 138, 0.3));
+      animation: gentle-float 6s ease-in-out infinite;
+    }
+
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    /* Button styles */
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--bg-deep);
+      padding: 14px 36px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-gold:hover::before {
+      left: 100%;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(212, 168, 83, 0.4);
+    }
+
+    .btn-outline-gold {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 14px 36px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 12px;
+      background: transparent;
+      transition: all 0.4s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    /* Product card */
+    .product-card {
+      background: linear-gradient(180deg, rgba(45, 27, 62, 0.6) 0%, rgba(26, 15, 36, 0.8) 100%);
+      border: 1px solid rgba(184, 164, 201, 0.15);
+      backdrop-filter: blur(10px);
+      transition: all 0.5s ease;
+    }
+
+    .product-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(107, 76, 138, 0.3);
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    .product-image {
+      transition: transform 0.5s ease;
+    }
+
+    /* Navigation */
+    .nav-link {
+      position: relative;
+      color: var(--lavender);
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Note orb */
+    .note-orb {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 30%, var(--purple-accent), var(--purple-deep));
+      border: 1px solid var(--lavender);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .note-orb:hover {
+      transform: scale(1.1);
+      border-color: var(--gold);
+      box-shadow: 0 0 40px rgba(212, 168, 83, 0.3);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--purple-accent);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold-dark);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Background canvas */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="#" class="font-display text-3xl font-light tracking-widest text-gold">VOILE NOIR</a>
+      
+      <div class="hidden md:flex items-center gap-10">
+        <a href="#collection" class="nav-link text-sm tracking-wider">Collection</a>
+        <a href="#story" class="nav-link text-sm tracking-wider">Our Story</a>
+        <a href="#notes" class="nav-link text-sm tracking-wider">Fragrance Notes</a>
+        <a href="#contact" class="nav-link text-sm tracking-wider">Contact</a>
+      </div>
+
+      <button class="btn-outline-gold hidden md:block">Shop Now</button>
+
+      <!-- Mobile menu button -->
+      <button class="md:hidden text-gold" id="mobile-menu-btn" aria-label="Toggle menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="md:hidden hidden bg-deep border-t border-gold/20" id="mobile-menu">
+      <div class="px-6 py-8 flex flex-col gap-6">
+        <a href="#collection" class="nav-link text-sm tracking-wider">Collection</a>
+        <a href="#story" class="nav-link text-sm tracking-wider">Our Story</a>
+        <a href="#notes" class="nav-link text-sm tracking-wider">Fragrance Notes</a>
+        <a href="#contact" class="nav-link text-sm tracking-wider">Contact</a>
+        <button class="btn-gold mt-4">Shop Now</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen relative flex items-center justify-center overflow-hidden gradient-overlay">
+    <div class="gradient-radial absolute inset-0"></div>
+    
+    <!-- Floating particles container -->
+    <div id="particles-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10 pt-20">
+      <!-- Hero Content -->
+      <div class="text-center lg:text-left">
+        <p class="reveal text-gold tracking-[0.3em] text-sm mb-4">LUXURY FRAGRANCE</p>
+        <h1 class="reveal reveal-delay-1 font-display text-5xl sm:text-6xl lg:text-7xl font-light leading-tight mb-6">
+          <span class="gold-gradient">Embrace</span>
+          <br>
+          <span class="text-lavender-200" style="color: var(--lavender-light);">Your Essence</span>
+        </h1>
+        <p class="reveal reveal-delay-2 text-lg leading-relaxed mb-10 max-w-md mx-auto lg:mx-0" style="color: var(--lavender);">
+          Discover our curated collection of rare and exquisite fragrances, crafted for those who dare to be unforgettable.
+        </p>
+        <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <button class="btn-gold">Explore Collection</button>
+          <button class="btn-outline-gold">Watch Film</button>
+        </div>
+      </div>
+
+      <!-- Hero Perfume Image -->
+      <div class="reveal reveal-delay-2 relative flex justify-center items-center">
+        <div class="bottle-glow">
+          <svg viewBox="0 0 200 400" width="280" height="500" class="drop-shadow-2xl">
+            <!-- Perfume Bottle -->
+            <defs>
+              <linearGradient id="bottleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#2d1b3e"/>
+                <stop offset="50%" style="stop-color:#1a0f24"/>
+                <stop offset="100%" style="stop-color:#0a0610"/>
+              </linearGradient>
+              <linearGradient id="liquidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#6b4c8a"/>
+                <stop offset="100%" style="stop-color:#b8a4c9"/>
+              </linearGradient>
+              <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#a67c3d"/>
+                <stop offset="50%" style="stop-color:#d4a853"/>
+                <stop offset="100%" style="stop-color:#a67c3d"/>
+              </linearGradient>
+              <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:rgba(255,255,255,0)"/>
+                <stop offset="50%" style="stop-color:rgba(255,255,255,0.1)"/>
+                <stop offset="100%" style="stop-color:rgba(255,255,255,0)"/>
+              </linearGradient>
+            </defs>
+            
+            <!-- Bottle Cap -->
+            <rect x="75" y="20" width="50" height="60" rx="4" fill="url(#capGrad)"/>
+            <rect x="85" y="80" width="30" height="20" fill="url(#capGrad)"/>
+            
+            <!-- Bottle Body -->
+            <path d="M50 100 Q30 150 30 200 L30 350 Q30 380 60 380 L140 380 Q170 380 170 350 L170 200 Q170 150 150 100 Z" fill="url(#bottleGrad)" stroke="rgba(184,164,201,0.3)" stroke-width="1"/>
+            
+            <!-- Liquid -->
+            <path d="M40 180 Q35 220 35 280 L35 345 Q35 370 60 370 L140 370 Q165 370 165 345 L165 280 Q165 220 160 180 Z" fill="url(#liquidGrad)" opacity="0.7"/>
+            
+            <!-- Glass Shine -->
+            <path d="M50 100 Q30 150 30 200 L30 350 Q30 380 60 380 L80 380 L80 100 Z" fill="url(#glassShine)"/>
+            
+            <!-- Label -->
+            <rect x="60" y="240" width="80" height="60" fill="none" stroke="url(#capGrad)" stroke-width="1"/>
+            <text x="100" y="265" text-anchor="middle" fill="#d4a853" font-family="Cormorant Garamond" font-size="14" letter-spacing="3">VOILE</text>
+            <text x="100" y="285" text-anchor="middle" fill="#d4a853" font-family="Cormorant Garamond" font-size="14" letter-spacing="3">NOIR</text>
+          </svg>
+        </div>
+        
+        <!-- Decorative rings -->
+        <div class="absolute w-80 h-80 border border-gold/20 rounded-full animate-pulse" style="animation-duration: 4s;"></div>
+        <div class="absolute w-96 h-96 border border-lavender/10 rounded-full animate-pulse" style="animation-duration: 5s;"></div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2">
+      <span class="text-gold text-xs tracking-widest">SCROLL</span>
+      <div class="w-px h-12 bg-gradient-to-b from-gold to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- Collection Section -->
+  <section id="collection" class="py-32 relative gradient-overlay">
+    <div class="gradient-radial absolute inset-0"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-20">
+        <p class="reveal text-gold tracking-[0.3em] text-sm mb-4">THE COLLECTION</p>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl lg:text-6xl font-light">
+          <span class="gold-gradient">Signature</span> Scents
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Product 1 -->
+        <div class="reveal reveal-delay-1 product-card rounded-lg overflow-hidden">
+          <div class="p-8 flex justify-center">
+            <svg viewBox="0 0 120 200" width="120" height="200" class="product-image">
+              <defs>
+                <linearGradient id="bottle1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#4a3660"/>
+                  <stop offset="100%" style="stop-color:#1a0f24"/>
+                </linearGradient>
+              </defs>
+              <rect x="45" y="10" width="30" height="30" rx="2" fill="#d4a853"/>
+              <rect x="30" y="40" width="60" height="140" rx="8" fill="url(#bottle1)" stroke="rgba(184,164,201,0.3)"/>
+              <text x="60" y="115" text-anchor="middle" fill="#d4a853" font-size="10" letter-spacing="2">MIDNIGHT</text>
+            </svg>
+          </div>
+          <div class="p-6 text-center border-t border-lavender/10">
+            <h3 class="font-display text-2xl text-gold mb-2">Midnight Velvet</h3>
+            <p class="text-sm mb-4" style="color: var(--lavender);">Oud, Rose, Amber</p>
+            <p class="gold-gradient font-display text-xl">$285</p>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="reveal reveal-delay-2 product-card rounded-lg overflow-hidden">
+          <div class="p-8 flex justify-center">
+            <svg viewBox="0 0 120 200" width="120" height="200" class="product-image">
+              <defs>
+                <linearGradient id="bottle2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#6b4c8a"/>
+                  <stop offset="100%" style="stop-color:#2d1b3e"/>
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="15" r="12" fill="#d4a853"/>
+              <path d="M35 30 L85 30 L75 170 Q75 185 60 185 Q45 185 45 170 Z" fill="url(#bottle2)" stroke="rgba(184,164,201,0.3)"/>
+              <text x="60" y="110" text-anchor="middle" fill="#d4a853" font-size="10" letter-spacing="2">ETHEREAL</text>
+            </svg>
+          </div>
+          <div class="p-6 text-center border-t border-lavender/10">
+            <h3 class="font-display text-2xl text-gold mb-2">Ethereal Mist</h3>
+            <p class="text-sm mb-4" style="color: var(--lavender);">Jasmine, Violet, Musk</p>
+            <p class="gold-gradient font-display text-xl">$320</p>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="reveal reveal-delay-3 product-card rounded-lg overflow-hidden">
+          <div class="p-8 flex justify-center">
+            <svg viewBox="0 0 120 200" width="120" height="200" class="product-image">
+              <defs>
+                <linearGradient id="bottle3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#3d2a50"/>
+                  <stop offset="100%" style="stop-color:#0a0610"/>
+                </linearGradient>
+              </defs>
+              <rect x="50" y="5" width="20" height="25" fill="#d4a853"/>
+              <rect x="25" y="30" width="70" height="150" rx="35" fill="url(#bottle3)" stroke="rgba(184,164,201,0.3)"/>
+              <text x="60" y="110" text-anchor="middle" fill="#d4a853" font-size="10" letter-spacing="2">NOIR</text>
+            </svg>
+          </div>
+          <div class="p-6 text-center border-t border-lavender/10">
+            <h3 class="font-display text-2xl text-gold mb-2">Noir Obsession</h3>
+            <p class="text-sm mb-4" style="color: var(--lavender);">Black Orchid, Vanilla, Sandalwood</p>
+            <p class="gold-gradient font-display text-xl">$395</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-16">
+        <button class="btn-outline-gold">View All Fragrances</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section id="story" class="py-32 relative overflow-hidden" style="background: var(--bg-purple);">
+    <div class="absolute inset-0 opacity-30">
+      <div class="absolute top-20 left-10 w-64 h-64 rounded-full" style="background: radial-gradient(circle, var(--purple-accent), transparent); filter: blur(60px);"></div>
+      <div class="absolute bottom-20 right-10 w-96 h-96 rounded-full" style="background: radial-gradient(circle, var(--lavender), transparent); filter: blur(80px);"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+          <p class="text-gold tracking-[0.3em] text-sm mb-4">OUR STORY</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-light mb-8">
+            <span class="gold-gradient">Crafted</span> with
+            <br>Precision and Passion
+          </h2>
+          <p class="text-lg leading-relaxed mb-6" style="color: var(--lavender);">
+            Since 1947, Voile Noir has been creating extraordinary fragrances that capture moments, emotions, and memories. Each scent is a masterpiece, blending the finest ingredients sourced from around the world.
+          </p>
+          <p class="text-lg leading-relaxed mb-10" style="color: var(--lavender-light);">
+            Our master perfumers spend years perfecting each composition, ensuring every bottle holds not just a fragrance, but a story waiting to be told.
+          </p>
+          <button class="btn-gold">Discover Our Heritage</button>
+        </div>
+
+        <div class="reveal reveal-delay-2 grid grid-cols-2 gap-6">
+          <div class="p-8 rounded-lg text-center" style="background: rgba(45, 27, 62, 0.6); border: 1px solid rgba(184, 164, 201, 0.15);">
+            <p class="font-display text-5xl gold-gradient mb-2">77</p>
+            <p class="text-sm tracking-wider" style="color: var(--lavender);">Years of Excellence</p>
+          </div>
+          <div class="p-8 rounded-lg text-center" style="background: rgba(45, 27, 62, 0.6); border: 1px solid rgba(184, 164, 201, 0.15);">
+            <p class="font-display text-5xl gold-gradient mb-2">150+</p>
+            <p class="text-sm tracking-wider" style="color: var(--lavender);">Unique Fragrances</p>
+          </div>
+          <div class="p-8 rounded-lg text-center" style="background: rgba(45, 27, 62, 0.6); border: 1px solid rgba(184, 164, 201, 0.15);">
+            <p class="font-display text-5xl gold-gradient mb-2">42</p>
+            <p class="text-sm tracking-wider" style="color: var(--lavender);">Countries</p>
+          </div>
+          <div class="p-8 rounded-lg text-center" style="background: rgba(45, 27, 62, 0.6); border: 1px solid rgba(184, 164, 201, 0.15);">
+            <p class="font-display text-5xl gold-gradient mb-2">12</p>
+            <p class="text-sm tracking-wider" style="color: var(--lavender);">Master Perfumers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fragrance Notes Section -->
+  <section id="notes" class="py-32 relative gradient-overlay">
+    <div class="gradient-radial absolute inset-0"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-20">
+        <p class="reveal text-gold tracking-[0.3em] text-sm mb-4">FRAGRANCE NOTES</p>
+        <h2 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl lg:text-6xl font-light">
+          The Art of <span class="gold-gradient">Composition</span>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="reveal reveal-delay-1 flex flex-col items-center text-center">
+          <div class="note-orb mb-6">
+            <span class="font-display text-3xl gold-gradient">T</span>
+          </div>
+          <h3 class="font-display text-2xl text-gold mb-3">Top Notes</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--lavender);">The first impression. Bright, fresh, and captivating notes that dance on your skin.</p>
+          <p class="text-xs mt-4 tracking-wider" style="color: var(--lavender-light);">Bergamot, Pink Pepper, Cardamom</p>
+        </div>
+
+        <div class="reveal reveal-delay-2 flex flex-col items-center text-center">
+          <div class="note-orb mb-6">
+            <span class="font-display text-3xl gold-gradient">H</span>
+          </div>
+          <h3 class="font-display text-2xl text-gold mb-3">Heart Notes</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--lavender);">The soul of the fragrance. Floral and spicy notes that reveal the true character.</p>
+          <p class="text-xs mt-4 tracking-wider" style="color: var(--lavender-light);">Rose, Jasmine, Violet</p>
+        </div>
+
+        <div class="reveal reveal-delay-3 flex flex-col items-center text-center">
+          <div class="note-orb mb-6">
+            <span class="font-display text-3xl gold-gradient">B</span>
+          </div>
+          <h3 class="font-display text-2xl text-gold mb-3">Base Notes</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--lavender);">The lasting memory. Deep, warm notes that linger for hours.</p>
+          <p class="text-xs mt-4 tracking-wider" style="color: var(--lavender-light);">Oud, Amber, Sandalwood</p>
+        </div>
+
+        <div class="reveal reveal-delay-4 flex flex-col items-center text-center">
+          <div class="note-orb mb-6">
+            <span class="font-display text-3xl gold-gradient">A</span>
+          </div>
+          <h3 class="font-display text-2xl text-gold mb-3">Accords</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--lavender);">Harmonious blends that create unique olfactory experiences.</p>
+          <p class="text-xs mt-4 tracking-wider" style="color: var(--lavender-light);">Leather, Tobacco, Vanilla</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section id="contact" class="py-32 relative" style="background: var(--purple-deep);">
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <p class="reveal text-gold tracking-[0.3em] text-sm mb-4">STAY CONNECTED</p>
+      <h2 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl font-light mb-6">
+        Join the <span class="gold-gradient">Inner Circle</span>
+      </h2>
+      <p class="reveal reveal-delay-2 text-lg mb-10 max-w-xl mx-auto" style="color: var(--lavender);">
+        Be the first to discover new releases, exclusive offers, and receive a complimentary sample with your first order.
+      </p>
+      
+      <form class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-4 max-w-lg mx-auto" onsubmit="handleSubscribe(event)">
+        <input 
+          type="email" 
+          placeholder="Enter your email" 
+          required
+          class="flex-1 px-6 py-4 bg-transparent border border-lavender/30 rounded-none text-lavender-light placeholder-lavender/50 focus:outline-none focus:border-gold transition-colors"
+          style="color: var(--lavender-light);"
+        >
+        <button type="submit" class="btn-gold whitespace-nowrap">Subscribe</button>
+      </form>
+      
+      <p class="reveal reveal-delay-4 text-xs mt-6" style="color: var(--lavender);">
+        By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 border-t" style="background: var(--bg-deep); border-color: rgba(184, 164, 201, 0.1);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div>
+          <a href="#" class="font-display text-2xl tracking-widest text-gold">VOILE NOIR</a>
+          <p class="mt-4 text-sm leading-relaxed" style="color: var(--lavender);">
+            Crafting unforgettable fragrances since 1947.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="text-gold font-medium mb-4 tracking-wider text-sm">SHOP</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-sm hover:text-gold transition-colors" style="color: var(--lavender);">Women's Collection</a></li>
+            <li><a href="#" class="text-sm hover:text-gold transition-colors" style="color: var(--lavender);">Men's Collection</a></li>
+            <li><a href="#" class="text-sm hover:text-gold transition-colors" style="color: var(--lavender);">Limited Editions</a></li>
+            <li><a href="#" class="text-sm hover:text-gold transition-colors" style="color: var(--lavender);">Gift Sets</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-gold font-medium mb-4 tracking-wider text-sm">COMPANY</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-sm hover:text-gold transition-colors" style="color: var(--lavender);">Our Story</a></li>
+            <li><a href="#" class="text-sm hover:text-gold transition-colors" style="color: var(--lavender);">Careers</a></li>
+            <li><a href="#" class="text-sm hover:text-gold transition-colors" style="color: var(--lavender);">Press</a></li>
+            <li><a href="#" class="text-sm hover:text-gold transition-colors" style="color: var(--lavender);">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-gold font-medium mb-4 tracking-wider text-sm">FOLLOW US</h4>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 rounded-full border border-lavender/30 flex items-center justify-center hover:border-gold hover:text-gold transition-colors" style="color: var(--lavender);" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="18" cy="6" r="1" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full border border-lavender/30 flex items-center justify-center hover:border-gold hover:text-gold transition-colors" style="color: var(--lavender);" aria-label="Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4l11.733 16h4.267l-11.733-16zM4 20l6.4-8M20 4l-6.4 8"/>
+              </svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full border border-lavender/30 flex items-center justify-center hover:border-gold hover:text-gold transition-colors" style="color: var(--lavender);" aria-label="Pinterest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v12M9 15l3 3 3-3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="pt-8 border-t text-center" style="border-color: rgba(184, 164, 201, 0.1);">
+        <p class="text-xs" style="color: var(--lavender);">
+          2024 Voile Noir. All rights reserved. | <a href="#" class="hover:text-gold transition-colors">Privacy Policy</a> | <a href="#" class="hover:text-gold transition-colors">Terms of Service</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize variables first
+    const navbar = document.getElementById('navbar');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const particlesContainer = document.getElementById('particles-container');
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let particles = [];
+    let mouseX = 0;
+    let mouseY = 0;
+    let animationId = null;
+
+    // Reduced motion check
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Navbar scroll effect
+    function handleScroll() {
+      if (window.scrollY > 100) {
+        navbar.style.background = 'rgba(10, 6, 16, 0.95)';
+        navbar.style.backdropFilter = 'blur(10px)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.backdropFilter = 'none';
+      }
+    }
+    
+    window.addEventListener('scroll', handleScroll);
+
+    // Mobile menu toggle
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Scroll reveal
+    function initScrollReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    }
+
+    // Canvas background animation
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createParticle() {
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.max(0.5, Math.random() * 2),
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        alpha: Math.random() * 0.5 + 0.1
+      };
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
+      for (let i = 0; i < count; i++) {
+        particles.push(createParticle());
+      }
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        // Mouse interaction
+        const dx = mouseX - p.x;
+        const dy = mouseY - p.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        
+        if (dist < 150) {
+          const force = (150 - dist) / 150;
+          p.vx -= (dx / dist) * force * 0.02;
+          p.vy -= (dy / dist) * force * 0.02;
+        }
+
+        // Update position
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // Damping
+        p.vx *= 0.99;
+        p.vy *= 0.99;
+
+        // Wrap around
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        // Draw particle
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(0.1, p.radius), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 168, 83, ${p.alpha})`;
+        ctx.fill();
+      });
+
+      // Draw connections
+      particles.forEach((p1, i) => {
+        particles.slice(i + 1).forEach(p2 => {
+          const dx = p1.x - p2.x;
+          const dy = p1.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 100) {
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(184, 164, 201, ${0.1 * (1 - dist / 100)})`;
+            ctx.stroke();
+          }
+        });
+      });
+
+      animationId = requestAnimationFrame(drawParticles);
+    }
+
+    // Mouse tracking
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    // Form submission
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const email = input.value;
+      
+      // Show success feedback
+      const btn = e.target.querySelector('button');
+      const originalText = btn.textContent;
+      btn.textContent = 'Subscribed!';
+      btn.style.background = 'linear-gradient(135deg, #6b4c8a 0%, #4a3660 100%)';
+      
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        input.value = '';
+      }, 2000);
+    }
+
+    // Initialize
+    function init() {
+      initScrollReveal();
+      
+      if (!prefersReducedMotion) {
+        resizeCanvas();
+        initParticles();
+        drawParticles();
+        
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          initParticles();
+        });
+      }
+    }
+
+    // Start when DOM is ready
+    init();
+  </script>
+</body>
+</html>
